@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bimba Ruang Ceria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" id="favicon" href="data:,">
+<style>
+:root {
+  --bg: #fff8fc;
+  --card: #fffdf9;
+  --tx: #47284e;
+  --mut: #876391;
+  --bd: #ffb8d9;
+  --bd-soft: #ffe0ef;
+  --pri: #ff4d94;
+  --pri-sh: #d6296e;
+  --sky-top: #bceaff;
+  --sky-mid: #ffe8f3;
+  --sky-bot: #fff6dc;
+  --dot: rgba(255, 133, 185, 0.16);
+  --hill-1: #9be8b8;
+  --hill-2: #75d99d;
+  --grass: #58c984;
+  --shadow-soft: 0 10px 24px rgba(173, 86, 134, 0.14);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #321d3b;
+    --card: #3f264a;
+    --tx: #fff3fa;
+    --mut: #dfb8e8;
+    --bd: #7d478c;
+    --bd-soft: #593166;
+    --sky-top: #261a3d;
+    --sky-mid: #3b224a;
+    --sky-bot: #4a2848;
+    --dot: rgba(255, 180, 220, 0.08);
+    --hill-1: #2a5948;
+    --hill-2: #214a3b;
+    --grass: #193b2f;
+    --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #321d3b;
+  --card: #3f264a;
+  --tx: #fff3fa;
+  --mut: #dfb8e8;
+  --bd: #7d478c;
+  --bd-soft: #593166;
+  --sky-top: #261a3d;
+  --sky-mid: #3b224a;
+  --sky-bot: #4a2848;
+  --dot: rgba(255, 180, 220, 0.08);
+  --hill-1: #2a5948;
+  --hill-2: #214a3b;
+  --grass: #193b2f;
+  --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background-color: var(--sky-mid);
+  background-image:
+    radial-gradient(var(--dot) 3px, transparent 3px),
+    radial-gradient(var(--dot) 2px, transparent 2px),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+  background-position: 0 0, 18px 18px, 0 0;
+  background-attachment: fixed;
+  color: var(--tx);
+  font-family: "Baloo 2", "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+  overflow-x: hidden;
+}
+
+.scenery {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.scenery-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 320px;
+}
+
+.sun-spin {
+  transform-origin: 86px 76px;
+  animation: sunRotate 28s linear infinite;
+}
+
+@keyframes sunRotate {
+  to { transform: rotate(360deg); }
+}
+
+.cloud-drift-1 {
+  animation: cloudMove 34s ease-in-out infinite alternate;
+}
+
+.cloud-drift-2 {
+  animation: cloudMove 42s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cloudMove {
+  from { transform: translateX(-18px); }
+  to { transform: translateX(24px); }
+}
+
+.scenery-ground {
+  position: absolute;
+  bottom: 0;
+  left: -4%;
+  width: 108%;
+  height: 155px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 105px;
+}
+
+
+.logo-card {
+  display: flex;
+  justify-content: center;
+  background: #faf8ec;
+  border: 4px solid #fff;
+  border-radius: 28px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 5px 0 var(--bd-soft), var(--shadow-soft);
+  overflow: hidden;
+}
+.logo-card img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 128px;
+  object-fit: contain;
+  animation: logoPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes logoPop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #ff549c 0%, #ff85bc 48%, #ffae42 100%);
+  border: 4px solid #fff;
+  border-radius: 28px;
+  padding: 10px 54px 10px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 0 #d93b7e, var(--shadow-soft);
+  text-shadow: 0 2px 0 rgba(168, 28, 86, 0.35);
+  letter-spacing: 0.3px;
+  cursor: pointer;
+}
+
+.brand::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 14px;
+  right: 52px;
+  height: 8px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.bgm-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: linear-gradient(180deg, #ffe066 0%, #ffae42 100%);
+  color: #5c3106;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #c97a16;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 3;
+  padding: 0;
+}
+
+.bgm-btn.playing {
+  animation: noteBounce 0.9s ease-in-out infinite alternate;
+}
+
+.bgm-btn.muted {
+  background: linear-gradient(180deg, #f3e6f5 0%, #d8c2dc 100%);
+  box-shadow: 0 3px 0 #9e82a3;
+  opacity: 0.9;
+}
+
+.bgm-btn:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+@keyframes noteBounce {
+  from { transform: translateY(-50%) rotate(-8deg) scale(1); }
+  to { transform: translateY(-54%) rotate(8deg) scale(1.08); }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mas {
+  width: 104px;
+  height: 112px;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 0;
+  cursor: pointer;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bob 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 6px 8px rgba(155, 67, 114, 0.22));
+}
+
+.mas.wig {
+  animation: wig 0.5s;
+}
+
+.bub {
+  background: var(--card);
+  border: 4px solid var(--bd);
+  border-radius: 24px;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  position: relative;
+  flex: 1;
+  box-shadow: 0 5px 0 var(--bd-soft), var(--shadow-soft);
+}
+
+.bub::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 30px;
+  border: 9px solid transparent;
+  border-right-color: var(--bd);
+  border-left: 0;
+}
+
+.bub::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 32px;
+  border: 7px solid transparent;
+  border-right-color: var(--card);
+  border-left: 0;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes wig {
+  25% { transform: rotate(-12deg) scale(1.12); }
+  75% { transform: rotate(12deg) scale(1.12); }
+}
+
+.box {
+  position: relative;
+  background: var(--card);
+  border: 4px solid var(--bd);
+  border-radius: 30px;
+  padding: 20px;
+  margin-top: 14px;
+  box-shadow: 0 8px 0 var(--bd-soft), var(--shadow-soft);
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 2.5px dashed var(--bd-soft);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.box > * {
+  position: relative;
+  z-index: 1;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 3px solid var(--bd);
+  background: var(--bg);
+  color: var(--tx);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  box-shadow: inset 0 3px 6px rgba(180, 90, 140, 0.08);
+  outline: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+input:focus {
+  border-color: var(--pri);
+  transform: scale(1.01);
+}
+
+.go {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 15px 18px;
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ff6aa6 0%, var(--pri) 100%);
+  color: #fff;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 6px 0 var(--pri-sh), 0 10px 18px rgba(255, 77, 148, 0.28);
+  margin-top: 8px;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+}
+
+.go::after,
+.opt::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  width: 34px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+.go:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.go:active {
+  transform: translateY(4px) scale(0.98);
+  box-shadow: 0 2px 0 var(--pri-sh);
+}
+
+.ages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.ages button {
+  position: relative;
+  border: 3px solid var(--bd);
+  background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+  color: var(--tx);
+  border-radius: 20px;
+  padding: 9px 2px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1.15;
+  box-shadow: 0 4px 0 var(--bd-soft);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, border-color 0.2s;
+}
+
+.ages button:hover {
+  transform: translateY(-2px);
+}
+
+.ages button.on {
+  background: linear-gradient(180deg, #ff70ab 0%, var(--pri) 100%);
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 0 5px 0 var(--pri-sh);
+  transform: translateY(-3px) scale(1.06);
+}
+
+.ages b {
+  display: block;
+  font-size: 26px;
+}
+
+.bar {
+  height: 20px;
+  background: var(--card);
+  border: 3px solid var(--bd);
+  border-radius: 14px;
+  overflow: hidden;
+  flex: 1;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--c), #ffd43b);
+  width: 0;
+  transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 10px;
+}
+
+.bk {
+  border: 3px solid #fff;
+  background: linear-gradient(180deg, #ffe2f0 0%, var(--bd) 100%);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(168, 72, 120, 0.25);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex: none;
+}
+
+.bk:active {
+  transform: translateY(3px) scale(0.95);
+}
+
+.vis {
+  font-size: 68px;
+  text-align: center;
+  margin: 14px 0 6px;
+  line-height: 1.2;
+  word-break: break-word;
+  background: var(--bg);
+  border: 3px dashed var(--bd-soft);
+  border-radius: 22px;
+  padding: 12px 8px;
+}
+
+.q {
+  font-size: 23px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.sp {
+  border: 2px solid #fff;
+  background: linear-gradient(180deg, #ffe3f1, var(--bd));
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 21px;
+  cursor: pointer;
+  margin-left: 6px;
+  box-shadow: 0 3px 0 rgba(168, 72, 120, 0.2);
+  transition: transform 0.15s;
+}
+
+.sp:active {
+  transform: scale(0.92);
+}
+
+.opts {
+  display: grid;
+  gap: 12px;
+}
+
+.opt {
+  position: relative;
+  overflow: hidden;
+  padding: 15px 16px;
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  border-radius: 24px;
+  background: var(--c);
+  color: #fff;
+  font: inherit;
+  font-size: 27px;
+  font-weight: 800;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.opt:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.opt:active {
+  transform: translateY(4px) scale(0.98);
+}
+
+.opt.ar {
+  font-size: 44px;
+  line-height: 1.3;
+}
+
+.opt.ok {
+  background: linear-gradient(180deg, #43d98e 0%, #22a866 100%) !important;
+  transform: scale(1.05);
+}
+
+.opt.no {
+  background: linear-gradient(180deg, #ff7075 0%, #e03e44 100%) !important;
+  opacity: 0.85;
+}
+
+.res {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  margin-bottom: 8px;
+  background: var(--bg);
+  border: 2.5px solid var(--bd-soft);
+  border-radius: 20px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.res em {
+  font-style: normal;
+  margin-left: auto;
+  background: var(--c);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 16px;
+  padding: 3px 16px;
+  font-size: 25px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.mut {
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lad {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.lad span {
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: var(--bd-soft);
+  font-weight: 800;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.lad .on {
+  background: var(--c);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.lad .st {
+  margin-left: auto;
+  background: #fff3bf;
+  color: #8f5b00;
+  border: 2px solid #ffd43b;
+}
+
+.zones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.zone {
+  min-height: 98px;
+  border: 4px dashed var(--c);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 800;
+  background: var(--bg);
+  transition: transform 0.2s, background 0.25s;
+}
+
+.zone.ok {
+  border-style: solid;
+  border-color: #2bb673;
+  background: #d8f7e3;
+  color: #2b2540;
+  transform: scale(1.03);
+}
+
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 24px;
+  background: var(--bd-soft);
+  border: 3px dashed var(--bd);
+  min-height: 92px;
+}
+
+.drag {
+  font-size: 44px;
+  background: var(--card);
+  border: 3px solid #fff;
+  border-radius: 22px;
+  padding: 6px 16px;
+  box-shadow: 0 6px 0 rgba(168, 72, 120, 0.22);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  animation: bob 2.2s ease-in-out infinite;
+  position: relative;
+  transition: transform 0.25s;
+}
+
+.drag.up {
+  z-index: 50;
+  animation: none;
+  cursor: grabbing;
+}
+
+.drag.placed {
+  animation: none;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 38px;
+}
+
+.hide {
+  display: none !important;
+}
+
+.map {
+  position: relative;
+  height: 540px;
+  border-radius: 32px;
+  border: 5px solid #fff;
+  outline: 4px solid var(--bd);
+  overflow: hidden;
+  background: linear-gradient(180deg, #b8f1ff 0%, #dafad4 24%, #9ae89e 68%, #7ed684 100%);
+  margin-top: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nd {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe8a3 0%, #f5b953 60%, #d98c2b 100%);
+  border: 4px solid #fff;
+  outline: 4px solid #b56d1b;
+  color: #5c3106;
+  font: inherit;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 7px 0 #9c5911, 0 10px 16px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  padding: 2px;
+  z-index: 2;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nd small {
+  font-size: 10.5px;
+  line-height: 1.05;
+  font-weight: 800;
+  margin-top: 2px;
+  max-width: 68px;
+  color: #4a2502;
+}
+
+.nd.cur {
+  animation: pulse 0.85s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 35% 30%, #ff9ec7 0%, #ff4f9a 70%, #d6296e 100%);
+  outline-color: #ff4f9a;
+  color: #fff;
+  box-shadow: 0 7px 0 #b81d5c, 0 0 0 8px rgba(255, 79, 154, 0.28);
+}
+
+.nd.cur small {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.nd.dn {
+  background: radial-gradient(circle at 35% 30%, #98f5be 0%, #2dc97a 70%, #199c58 100%);
+  outline-color: #16854b;
+  color: #fff;
+  box-shadow: 0 7px 0 #12703f;
+}
+
+.nd.dn small {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.nd.lock {
+  filter: saturate(0.55) brightness(0.95);
+  opacity: 0.88;
+}
+
+@keyframes pulse {
+  to { transform: translate(-50%, -50%) scale(1.14); }
+}
+
+.pm {
+  position: absolute;
+  width: 64px;
+  transform: translate(-50%, -92%);
+  transition: left 0.9s, top 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.25));
+}
+
+.mini {
+  width: 46px;
+  display: block;
+}
+
+.rwd {
+  width: 175px;
+  margin: 8px auto;
+  animation: bob 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 12px rgba(255, 79, 154, 0.25));
+}
+
+.an {
+  position: absolute;
+  font-size: 28px;
+  z-index: 1;
+  animation: walk var(--t, 18s) linear infinite;
+  animation-delay: var(--dl, 0s);
+  pointer-events: none;
+}
+
+.an i {
+  display: block;
+  font-style: normal;
+  animation: hop 0.6s ease-in-out infinite;
+}
+
+@keyframes walk {
+  from { left: -12%; }
+  to { left: 106%; }
+}
+
+@keyframes hop {
+  0%, 100% { transform: scaleX(-1) translateY(0); }
+  50% { transform: scaleX(-1) translateY(-8px); }
+}
+
+svg.m {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.mo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.talk .mo {
+  animation: mo 0.18s infinite alternate;
+}
+
+@keyframes mo {
+  to { transform: scaleY(2.8) scaleX(0.9); }
+}
+
+.ey {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+.pm svg {
+  animation: bob 1s ease-in-out infinite;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ===== DESAIN 3D IMUT & CERIA ===== */
+.mm{width:96px;margin:6px auto 0;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 8px 8px rgba(155,67,114,.28))}
+#v5 .q{color:#47284e;font-size:21px;background:linear-gradient(180deg,#fff,#ffe9f4);border:3px solid #fff;border-radius:22px;padding:8px 12px;box-shadow:0 5px 0 var(--bd),0 10px 16px rgba(173,86,134,.18)}
+.zones{gap:16px;margin-bottom:20px}
+.zone{--zc:#ff8fc0;--zb:#ffeaf4;position:relative;min-height:120px;gap:4px;font-size:46px;color:#47284e;border:4px solid #fff;outline:3px dashed var(--zc);outline-offset:-10px;border-radius:30px;background:radial-gradient(circle at 30% 18%,#fff 0%,var(--zb) 65%,var(--zc) 230%);box-shadow:0 9px 0 var(--zc),0 16px 20px rgba(120,60,110,.22),inset 0 -8px 14px rgba(255,255,255,.7)}
+.zone:nth-child(5n+2){--zc:#6fd3a0;--zb:#e4fbef}.zone:nth-child(5n+3){--zc:#6cc5f5;--zb:#e3f5ff}.zone:nth-child(5n+4){--zc:#ffc84a;--zb:#fff6d6}.zone:nth-child(5n+5){--zc:#b79bf5;--zb:#f1eaff}
+.zone:last-child:nth-child(odd){grid-column:1/-1}
+.zone .zl{line-height:1.1;text-align:center;text-shadow:0 4px 4px rgba(0,0,0,.2)}
+.zone .zl.txt,.drag.txt{font-size:23px;font-weight:800;color:#47284e}
+.zone.ok{--zc:#2bb673;--zb:#d8f7e3;transform:translateY(5px) scale(1.02);box-shadow:0 4px 0 #1b8f58,0 8px 14px rgba(27,143,88,.3),inset 0 -8px 14px rgba(255,255,255,.7)}
+.zone.ok::after{content:"✨";position:absolute;top:-12px;right:-4px;font-size:28px;animation:pop3 .5s}
+.tray{gap:16px;padding:20px 14px;min-height:108px;background:linear-gradient(180deg,#e9f7ff,#d3edff);border:4px solid #fff;outline:3px dashed #8fd3ff;outline-offset:-9px;border-radius:30px;box-shadow:inset 0 6px 12px rgba(80,150,200,.25),0 7px 0 #a9dcf7}
+.drag{--dc:#ff8fc0;--dl:#ffd3e8;--dd:#d9588f;position:relative;font-size:46px;line-height:1.15;color:#47284e;padding:8px 18px;border:4px solid #fff;border-radius:28px;background:radial-gradient(circle at 30% 20%,#fff 0%,var(--dl) 55%,var(--dc) 170%);box-shadow:0 8px 0 var(--dd),0 14px 16px rgba(0,0,0,.2),inset 0 -6px 10px rgba(255,255,255,.6);text-shadow:0 4px 4px rgba(0,0,0,.2);animation:wob 2.4s ease-in-out infinite}
+.drag:nth-child(5n+2){--dc:#6fd3a0;--dl:#d4f6e4;--dd:#3da877;animation-delay:-.7s}.drag:nth-child(5n+3){--dc:#6cc5f5;--dl:#d3eeff;--dd:#3b9bd0;animation-delay:-1.3s}.drag:nth-child(5n+4){--dc:#ffc84a;--dl:#fff0b8;--dd:#d99a12;animation-delay:-1.9s}.drag:nth-child(5n+5){--dc:#b79bf5;--dl:#e8dcff;--dd:#8a64d6;animation-delay:-.3s}
+.drag::before{content:"";position:absolute;top:5px;left:14px;width:30px;height:8px;border-radius:9px;background:rgba(255,255,255,.85)}
+.drag.up{box-shadow:0 16px 0 var(--dd),0 28px 28px rgba(0,0,0,.28)}
+.drag.placed{text-shadow:0 4px 4px rgba(0,0,0,.2);font-size:40px}
+.drag.placed::before{display:none}
+.drag.placed.txt{font-size:20px}
+.drag.shake{animation:shk .45s}
+@keyframes wob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes pop3{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+.vis{background:radial-gradient(circle at 30% 20%,#fff,var(--bg));box-shadow:inset 0 5px 10px rgba(173,86,134,.12),0 5px 0 var(--bd-soft);text-shadow:0 6px 6px rgba(0,0,0,.15)}
+.opt{box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 16px rgba(0,0,0,.14),inset 0 -6px 10px rgba(0,0,0,.1)}
+.nd{text-shadow:0 2px 2px rgba(0,0,0,.2)}
+.res{box-shadow:0 5px 0 var(--bd-soft)}
+
+/* ===== TAMBAHAN: RESPONSIF & KENYAMANAN ===== */
+.zone .zl.lg { font-size: 30px; }
+.hint { text-align: center; margin: 2px 0 10px; }
+#logo { max-width: 100%; }
+@media (max-width: 380px) {
+  .brand { font-size: 16px; }
+  .bub { font-size: 16px; padding: 10px 12px; }
+  .mas { width: 84px; height: 92px; }
+  #logo { height: 100px; }
+  .map { height: 470px; }
+  .nd { width: 70px; height: 70px; font-size: 25px; }
+  .nd small { font-size: 9.5px; max-width: 58px; }
+  .vis { font-size: 56px; }
+  .opt { font-size: 23px; }
+  .q { font-size: 20px; }
+  .zone { min-height: 100px; font-size: 38px; }
+  .zone .zl.txt, .drag.txt { font-size: 19px; }
+  .drag { font-size: 38px; padding: 6px 12px; }
+  .box { padding: 16px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .an, .an i, .mas, .drag, .nd.cur, .rwd, .mm { animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="scenery" aria-hidden="true">
+  <svg class="scenery-sky" viewBox="0 0 800 320" preserveAspectRatio="xMidYMin slice">
+    <g transform="translate(460, 220)">
+      <path d="M-240,0 A240,210 0 0,1 240,0" fill="none" stroke="#ff94c2" stroke-width="18" stroke-opacity="0.35"/>
+      <path d="M-222,0 A222,192 0 0,1 222,0" fill="none" stroke="#ffcf70" stroke-width="18" stroke-opacity="0.35"/>
+      <path d="M-204,0 A204,174 0 0,1 204,0" fill="none" stroke="#fff380" stroke-width="18" stroke-opacity="0.38"/>
+      <path d="M-186,0 A186,156 0 0,1 186,0" fill="none" stroke="#8ce8b3" stroke-width="18" stroke-opacity="0.35"/>
+      <path d="M-168,0 A168,138 0 0,1 168,0" fill="none" stroke="#8fd3ff" stroke-width="18" stroke-opacity="0.35"/>
+    </g>
+
+    <g>
+      <g class="sun-spin" stroke="#ffcf56" stroke-width="6" stroke-linecap="round">
+        <line x1="86" y1="22" x2="86" y2="34"/>
+        <line x1="86" y1="118" x2="86" y2="130"/>
+        <line x1="32" y1="76" x2="44" y2="76"/>
+        <line x1="128" y1="76" x2="140" y2="76"/>
+        <line x1="48" y1="38" x2="57" y2="47"/>
+        <line x1="115" y1="105" x2="124" y2="114"/>
+        <line x1="124" y1="38" x2="115" y2="47"/>
+        <line x1="57" y1="105" x2="48" y2="114"/>
+      </g>
+      <circle cx="86" cy="76" r="34" fill="#ffe066" stroke="#ffbe3b" stroke-width="4"/>
+      <circle cx="75" cy="72" r="3.5" fill="#6b4415"/>
+      <circle cx="97" cy="72" r="3.5" fill="#6b4415"/>
+      <circle cx="69" cy="80" r="4.5" fill="#ff94a8" opacity="0.6"/>
+      <circle cx="103" cy="80" r="4.5" fill="#ff94a8" opacity="0.6"/>
+      <path d="M79,82 Q86,90 93,82" fill="none" stroke="#6b4415" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g class="cloud-drift-1" fill="#ffffff" opacity="0.88">
+      <circle cx="215" cy="68" r="24"/>
+      <circle cx="242" cy="58" r="30"/>
+      <circle cx="272" cy="66" r="24"/>
+      <rect x="212" y="66" width="64" height="26" rx="13"/>
+    </g>
+
+    <g class="cloud-drift-2" fill="#ffffff" opacity="0.82">
+      <circle cx="620" cy="88" r="22"/>
+      <circle cx="648" cy="76" r="32"/>
+      <circle cx="680" cy="86" r="25"/>
+      <rect x="616" y="84" width="68" height="27" rx="13"/>
+    </g>
+
+    <text x="365" y="54" font-size="22" opacity="0.65">✨</text>
+    <text x="535" y="46" font-size="20" opacity="0.6">💖</text>
+    <text x="740" y="135" font-size="24" opacity="0.65">🦋</text>
+  </svg>
+
+  <svg class="scenery-ground" viewBox="0 0 800 160" preserveAspectRatio="none">
+    <path d="M0,75 Q180,10 390,68 T800,45 L800,160 L0,160 Z" fill="var(--hill-1)"/>
+    <path d="M0,95 Q240,135 480,75 T800,92 L800,160 L0,160 Z" fill="var(--hill-2)"/>
+    <path d="M0,115 Q200,90 420,116 T800,105 L800,160 L0,160 Z" fill="var(--grass)"/>
+
+    <g transform="translate(85, 118)">
+      <circle cx="0" cy="-6" r="5" fill="#ff85b9"/><circle cx="6" cy="0" r="5" fill="#ff85b9"/>
+      <circle cx="0" cy="6" r="5" fill="#ff85b9"/><circle cx="-6" cy="0" r="5" fill="#ff85b9"/>
+      <circle cx="0" cy="0" r="4" fill="#ffe066"/>
+    </g>
+    <g transform="translate(260, 128)">
+      <circle cx="0" cy="-6" r="5" fill="#ffffff"/><circle cx="6" cy="0" r="5" fill="#ffffff"/>
+      <circle cx="0" cy="6" r="5" fill="#ffffff"/><circle cx="-6" cy="0" r="5" fill="#ffffff"/>
+      <circle cx="0" cy="0" r="4" fill="#ff9f43"/>
+    </g>
+    <g transform="translate(530, 122)">
+      <circle cx="0" cy="-6" r="5" fill="#ffd43b"/><circle cx="6" cy="0" r="5" fill="#ffd43b"/>
+      <circle cx="0" cy="6" r="5" fill="#ffd43b"/><circle cx="-6" cy="0" r="5" fill="#ffd43b"/>
+      <circle cx="0" cy="0" r="4" fill="#ff6b6b"/>
+    </g>
+    <g transform="translate(705, 118)">
+      <circle cx="0" cy="-6" r="5" fill="#ff94c2"/><circle cx="6" cy="0" r="5" fill="#ff94c2"/>
+      <circle cx="0" cy="6" r="5" fill="#ff94c2"/><circle cx="-6" cy="0" r="5" fill="#ff94c2"/>
+      <circle cx="0" cy="0" r="4" fill="#fff3bf"/>
+    </g>
+  </svg>
+
+  <span class="an" style="bottom:8px;--t:26s"><i>🐶</i></span>
+  <span class="an" style="bottom:10px;--t:31s;--dl:-12s"><i>🐱</i></span>
+  <span class="an" style="bottom:6px;--t:22s;--dl:-6s"><i>🐣</i></span>
+</div>
+
+<div class="wrap">
+  <div class="logo-card" id="logoKartu"><img id="logo" alt="Logo Ruang Ceria"></div>
+  <div class="brand" id="brandHeader">
+    <span>🌸 Bimba Ruang Ceria 🌸</span>
+    <button type="button" class="bgm-btn" id="bgmBtn" title="Nyalakan / Matikan Musik Ceria" aria-label="Kontrol Musik">🎵</button>
+  </div>
+  <div class="top">
+    <div class="mas" id="mas" role="button" tabindex="0" title="Ketuk untuk mendengar suara Kak Ceria" aria-label="Kak Ceria, ketuk untuk mendengar suara"></div>
+    <div class="bub" id="bub" aria-live="polite"></div>
+  </div>
+
+  <!-- Layar 1: nama & umur -->
+  <div id="v1" class="box">
+    <input id="nama" placeholder="Namamu siapa? ✏️" maxlength="20" autocomplete="off" aria-label="Nama">
+    <p class="mut" style="margin:4px 0 8px">Umurmu berapa tahun? 🎂</p>
+    <div class="ages" id="ages">
+      <button type="button" data-a="3">🐣<b>3</b>tahun</button>
+      <button type="button" data-a="4">🐥<b>4</b>tahun</button>
+      <button type="button" data-a="5">🐰<b>5</b>tahun</button>
+      <button type="button" data-a="6">🦁<b>6</b>tahun</button>
+    </div>
+    <button type="button" class="go" id="mulai">Ayo Main! 🚀</button>
+    <p class="mut hint">Ketuk Kak Ceria untuk mendengar suaranya 🔊</p>
+  </div>
+
+  <!-- Layar 2: peta utama (4 pulau permainan + hadiah hasil) -->
+  <div id="v2" class="hide">
+    <p class="mut" style="margin:12px 0 6px;text-align:center">Pilih umur (soal ikut berubah) 👇</p>
+    <div class="ages" id="ages2"></div>
+    <div class="map" id="hm" style="margin-top:6px"></div>
+  </div>
+
+  <!-- Layar 3: kuis pilihan ganda -->
+  <div id="v3" class="hide" style="--c:var(--pri)">
+    <div class="top" style="margin-top:12px">
+      <button type="button" class="bk" id="back" aria-label="Kembali ke Peta Utama">🏠</button>
+      <div class="bar"><i id="pb"></i></div>
+    </div>
+    <div class="map" id="smap"></div>
+    <div class="box hide" id="qcard">
+      <div class="lad" id="lad"></div>
+      <div class="vis" id="vis"></div>
+      <div class="q"><span id="qt"></span><button type="button" class="sp" id="sp" aria-label="Ulangi suara">🔊</button></div>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
+
+  <!-- Layar 5: pasangkan gambar -->
+  <div id="v5" class="box hide" style="--c:#4cc38a">
+    <div class="top">
+      <button type="button" class="bk" id="mback" aria-label="Kembali ke Peta Utama">🏠</button>
+      <div class="bar"><i id="mpb"></i></div>
+    </div>
+    <div class="mm" id="mm"></div>
+    <div class="q" style="margin-top:6px"><span id="mt"></span></div>
+    <div class="zones" id="zones"></div>
+    <div class="tray" id="tray"></div>
+  </div>
+
+  <!-- Layar 6: kartu teman baru -->
+  <div id="v6" class="box hide" style="text-align:center">
+    <h2 style="margin:0;color:var(--pri)">🎉 Teman Baru! 🎉</h2>
+    <div class="rwd" id="rwm"></div>
+    <h2 id="rwn" style="margin:4px 0"></h2>
+    <p class="mut" id="rwl"></p>
+    <button type="button" class="go" id="rwgo">Lanjut Petualangan ➡️</button>
+  </div>
+
+  <!-- Layar 4: rekap hasil & WhatsApp -->
+  <div id="v4" class="box hide">
+    <div id="rs"></div>
+    <p class="mut" id="ket" style="text-align:center"></p>
+    <a class="go" id="wa" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#39d478,#20a857);box-shadow:0 6px 0 #157a3e;display:block;text-align:center;text-decoration:none">Lanjut Daftar via WhatsApp 📲</a>
+    <p class="mut" style="text-align:center;margin:10px 0 0">Atau hubungi admin: 0878-4834-4382</p>
+    <button type="button" class="go" id="kembali" style="background:linear-gradient(180deg,#ffe0ef,var(--bd));color:var(--tx);box-shadow:0 5px 0 rgba(168,72,120,0.22);text-shadow:none">Main Lagi 🎮</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ==========================================================================
+   BIMBA RUANG CERIA - GAME EDUKASI ANAK
+   Struktur kode:
+     1. Pengaturan & fungsi bantu
+     2. Efek konfeti
+     3. Musik latar & efek bunyi (Web Audio, tanpa file luar)
+     4. Bank soal & pembuat soal (Calistung, Mengaji, Bahasa Inggris)
+     5. Karakter kartun (SVG) & dekorasi peta
+     6. Suara Kak Ceria (rekaman -> Gemini opsional -> suara bawaan browser)
+     7. Peta & menu utama
+     8. Alur kuis pilihan ganda
+     9. Game Pasangkan Gambar (drag & drop)
+    10. Kartu teman baru, rekap hasil, tombol WhatsApp
+    11. Inisialisasi
+   Aset berukuran besar (logo & rekaman sapaan) ada di blok skrip paling bawah.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. PENGATURAN & FUNGSI BANTU
+   ========================================================================== */
+var WA_ADMIN = "6287848344382";            // nomor WhatsApp admin (format internasional)
+var JUMLAH_SOAL = 5;                       // jumlah soal per permainan kuis
+var NAMA_LEVEL = { A: "Pengenalan", B: "Menengah", C: "Lanjutan" };
+
+// Opsional: kunci Gemini untuk suara yang lebih imut. Boleh dikosongkan.
+// Jika kosong atau perangkat offline, game memakai suara bawaan browser.
+var GEMINI_API_KEY = "";
+var KUNCI_STORAGE = "bimba_gemini_key";
+
+function $(id) { return document.getElementById(id); }
+function acak(n) { return Math.floor(Math.random() * n); }
+function pilihSatu(arr) { return arr[acak(arr.length)]; }
+
+// Kocok urutan array (Fisher-Yates) tanpa mengubah array asli.
+function kocok(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = acak(i + 1), t = a[i];
+    a[i] = a[j];
+    a[j] = t;
+  }
+  return a;
+}
+
+// localStorage bisa diblokir (mode privat / file://), jadi selalu dibungkus try-catch.
+function bacaLokal(kunci) {
+  try { return window.localStorage.getItem(kunci) || ""; } catch (e) { return ""; }
+}
+function simpanLokal(kunci, nilai) {
+  try { window.localStorage.setItem(kunci, nilai); } catch (e) { /* diabaikan */ }
+}
+
+// Level A/B/C ditentukan dari persentase jawaban benar.
+function hitungLevel(skor, maks) {
+  var r = skor / (maks || JUMLAH_SOAL);
+  return r <= 0.34 ? "A" : r <= 0.67 ? "B" : "C";
+}
+
+
+/* ==========================================================================
+   2. EFEK KONFETI
+   ========================================================================== */
+var konfeti = (function() {
+  var kanvas = $("confetti"), ctx = kanvas.getContext ? kanvas.getContext("2d") : null;
+  var partikel = [], jalan = false;
+  var warna = ["#ff4d94", "#ffd43b", "#4cc38a", "#5bc0eb", "#ff9f43", "#b197fc"];
+
+  function ukur() { kanvas.width = window.innerWidth; kanvas.height = window.innerHeight; }
+  window.addEventListener("resize", ukur);
+  ukur();
+
+  function letus(jumlah) {
+    if (!ctx) return;
+    for (var i = 0; i < (jumlah || 45); i++) {
+      partikel.push({
+        x: kanvas.width * (0.2 + Math.random() * 0.6),
+        y: kanvas.height * 0.42,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 13 - 4,
+        ukuran: 7 + Math.random() * 7,
+        warna: warna[i % warna.length],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 14,
+        bentuk: i % 3
+      });
+    }
+    if (!jalan) { jalan = true; requestAnimationFrame(gambar); }
+  }
+
+  function gambar() {
+    ctx.clearRect(0, 0, kanvas.width, kanvas.height);
+    for (var i = partikel.length - 1; i >= 0; i--) {
+      var p = partikel[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.42; p.vx *= 0.985; p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.warna;
+      if (p.bentuk === 0) {
+        ctx.fillRect(-p.ukuran / 2, -p.ukuran / 2, p.ukuran, p.ukuran * 0.65);
+      } else if (p.bentuk === 1) {
+        ctx.beginPath(); ctx.arc(0, 0, p.ukuran / 2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.font = (p.ukuran + 6) + "px sans-serif";
+        ctx.fillText("⭐", -p.ukuran / 2, p.ukuran / 2);
+      }
+      ctx.restore();
+      if (p.y > kanvas.height + 30) partikel.splice(i, 1);
+    }
+    if (partikel.length > 0) requestAnimationFrame(gambar);
+    else jalan = false;
+  }
+
+  return { letus: letus };
+})();
+
+
+/* ==========================================================================
+   3. MUSIK LATAR & EFEK BUNYI (dibuat langsung dengan Web Audio API)
+   ========================================================================== */
+var bunyi = (function() {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = null, timer = null, langkah = 0, senyap = false, mulai = false;
+
+  var NADA = {
+    C3: 130.81, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00,
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, C6: 1046.50
+  };
+  var MELODI = [
+    ["E5", 0.9], ["G5", 0.9], ["A5", 1.1], ["G5", 0.9], ["E5", 0.9], ["C5", 0.9], ["D5", 0.9], ["E5", 1.1],
+    ["F5", 0.9], ["A5", 0.9], ["G5", 1.1], ["E5", 0.9], ["D5", 1.1], [null, 0.5], ["C5", 0.9], ["D5", 0.9],
+    ["E5", 0.9], ["G5", 0.9], ["C6", 1.2], ["A5", 0.9], ["G5", 0.9], ["E5", 0.9], ["F5", 0.9], ["G5", 1.1],
+    ["A5", 0.9], ["G5", 0.9], ["E5", 0.9], ["D5", 0.9], ["C5", 1.5], [null, 0.5], ["G4", 0.8], ["B4", 0.8]
+  ];
+  var BAS = [
+    "C3", null, "G3", null, "C3", null, "G3", null,
+    "F3", null, "C4", null, "G3", null, "G3", null,
+    "C3", null, "G3", null, "A3", null, "E3", null,
+    "F3", null, "G3", null, "C3", "G3", "C3", null
+  ];
+  var ARPEGGIO = [
+    "C5", "E5", "G5", "E5", "C5", "E5", "G5", "E5",
+    "F5", "A5", "C6", "A5", "G5", "B4", "D5", "G5",
+    "C5", "E5", "G5", "E5", "A4", "C5", "E5", "C5",
+    "F5", "A5", "G5", "B4", "C5", "E5", "G5", "C6"
+  ];
+
+  // Membuat / membangunkan AudioContext. Aman jika browser tidak mendukung.
+  function siapkan() {
+    try {
+      if (!ctx && AC) ctx = new AC();
+      if (ctx && ctx.state === "suspended") ctx.resume();
+    } catch (e) { ctx = null; }
+    return ctx;
+  }
+
+  function nada(frek, durasi, jenis, volume, tunda, geserKe) {
+    if (senyap) return;
+    var c = siapkan();
+    if (!c || !frek) return;
+    try {
+      var t0 = c.currentTime + (tunda || 0);
+      var osc = c.createOscillator(), g = c.createGain();
+      osc.type = jenis || "triangle";
+      osc.frequency.setValueAtTime(frek, t0);
+      if (geserKe) osc.frequency.exponentialRampToValueAtTime(geserKe, t0 + durasi);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(volume || 0.05, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + durasi);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(t0); osc.stop(t0 + durasi + 0.03);
+    } catch (e) { /* efek bunyi tidak boleh merusak game */ }
+  }
+
+  function hihat(tunda) {
+    if (senyap) return;
+    var c = siapkan();
+    if (!c) return;
+    try {
+      var t0 = c.currentTime + (tunda || 0);
+      var osc = c.createOscillator(), g = c.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(1400, t0);
+      osc.frequency.exponentialRampToValueAtTime(320, t0 + 0.04);
+      g.gain.setValueAtTime(0.008, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.045);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(t0); osc.stop(t0 + 0.05);
+    } catch (e) { /* diabaikan */ }
+  }
+
+  function ketuk() {
+    if (senyap) return;
+    var i = langkah % MELODI.length;
+    var m = MELODI[i], b = BAS[i], a = ARPEGGIO[i];
+    if (m[0]) {
+      nada(NADA[m[0]], 0.24 * m[1], "triangle", 0.055, 0);
+      nada(NADA[m[0]] * 2, 0.14 * m[1], "sine", 0.015, 0.01);
+    }
+    if (b) nada(NADA[b], 0.22, "sine", 0.048, 0);
+    if (a && i % 2 === 1) nada(NADA[a], 0.12, "sine", 0.014, 0.02);
+    if (i % 2 === 0) hihat(0);
+    langkah++;
+  }
+
+  function perbaruiTombol() {
+    var btn = $("bgmBtn");
+    if (!btn) return;
+    btn.textContent = senyap ? "🔇" : "🎵";
+    btn.classList.toggle("muted", senyap);
+    btn.classList.toggle("playing", !senyap && mulai);
+  }
+
+  function jalankanTimer() {
+    if (timer === null) timer = setInterval(ketuk, 250);
+  }
+  function hentikanTimer() {
+    if (timer !== null) { clearInterval(timer); timer = null; }
+  }
+
+  function mulaiMusik() {
+    if (mulai) return;
+    siapkan();
+    mulai = true;
+    perbaruiTombol();
+    if (!senyap) ketuk();
+    if (!document.hidden) jalankanTimer();
+  }
+
+  function ganti() {
+    siapkan();
+    senyap = !senyap;
+    if (!mulai) { mulaiMusik(); return; }
+    perbaruiTombol();
+    if (!senyap) klik();
+  }
+
+  // Musik berhenti otomatis saat tab disembunyikan agar tidak menumpuk nada.
+  document.addEventListener("visibilitychange", function() {
+    if (!mulai) return;
+    if (document.hidden) hentikanTimer();
+    else jalankanTimer();
+  });
+
+  function klik() { nada(520, 0.09, "sine", 0.07, 0, 880); }
+  function benar() {
+    nada(523.25, 0.12, "triangle", 0.09, 0);
+    nada(659.25, 0.12, "triangle", 0.09, 0.08);
+    nada(783.99, 0.14, "triangle", 0.09, 0.16);
+    nada(1046.50, 0.28, "sine", 0.10, 0.24);
+  }
+  function salah() {
+    nada(330, 0.16, "sine", 0.07, 0, 260);
+    nada(277, 0.22, "sine", 0.07, 0.14, 220);
+  }
+  function menang() {
+    [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50].forEach(function(f, i) {
+      nada(f, i === 5 ? 0.42 : 0.14, "triangle", 0.095, i * 0.11);
+    });
+  }
+
+  return { mulaiMusik: mulaiMusik, ganti: ganti, klik: klik, benar: benar, salah: salah, menang: menang };
+})();
+
+
+/* ==========================================================================
+   4. BANK SOAL & PEMBUAT SOAL
+   Setiap pembuat soal mengembalikan objek:
+     { visual, tanya, opsi[], benar (indeks jawaban), suara?, inggris? }
+   ========================================================================== */
+var GAME = {
+  cal:   { nama: "Calistung",        ikon: "🔢", warna: "#ff4f9a", info: "Angka, huruf, dan berhitung",        maks: JUMLAH_SOAL },
+  ngaji: { nama: "Mengaji",          ikon: "🌙", warna: "#1fa968", info: "Huruf hijaiyah dan harakat",         maks: JUMLAH_SOAL },
+  ing:   { nama: "Bahasa Inggris",   ikon: "🔤", warna: "#ff85b9", info: "Hewan, buah, warna, angka, sapaan",  maks: JUMLAH_SOAL },
+  match: { nama: "Pasangkan Gambar", ikon: "🧩", warna: "#4cc38a", info: "Geser gambar ke pasangannya",        maks: 0 } // maks diisi saat game dimulai
+};
+var URUTAN_GAME = ["cal", "ngaji", "ing", "match"];
+
+// Teman baru yang didapat setelah menyelesaikan tiap permainan. jenis: 1 kucing, 2 kelinci, 3 beruang, 4 ayam.
+var TEMAN = {
+  cal:   { nama: "Pipi si Kelinci", warna: "#ffc2dc", jenis: 2 },
+  ngaji: { nama: "Bubu si Beruang", warna: "#b9ecc9", jenis: 3 },
+  ing:   { nama: "Kiko si Kucing",  warna: "#ffffff", jenis: 1 },
+  match: { nama: "Cici si Ayam",    warna: "#ffe27a", jenis: 4 }
+};
+
+// Membuat soal pilihan ganda: 1 jawaban benar + maksimal 2 pengecoh unik (tanpa teks kosong).
+function soalPG(visual, tanya, jawaban, pengecoh, extra) {
+  var unik = [];
+  pengecoh.forEach(function(x) {
+    if (x !== "" && x !== jawaban && unik.indexOf(x) < 0) unik.push(x);
+  });
+  var opsi = kocok([jawaban].concat(kocok(unik).slice(0, 2)));
+  var s = { visual: visual, tanya: tanya, opsi: opsi, benar: opsi.indexOf(jawaban) };
+  if (extra) {
+    if (extra.suara) s.suara = extra.suara;
+    if (extra.inggris) s.inggris = extra.inggris;
+    if (extra.id) s.id = extra.id;      // topik soal: dipakai agar topik yang sama tidak keluar dua kali
+  }
+  return s;
+}
+
+// Angka pengecoh di sekitar jawaban, dibatasi 1..maks.
+function tetangga(n, maks) {
+  return [n - 2, n - 1, n + 1, n + 2].filter(function(x) { return x >= 1 && x <= maks && x !== n; }).map(String);
+}
+
+/* ----- Calistung ----- */
+var BENDA = ["🍎", "🐟", "⭐", "🎈", "🍌", "🐥"];
+
+function soalHitungGambar(mx) {
+  var n = 1 + acak(mx);
+  return soalPG(pilihSatu(BENDA).repeat(n), "Ada berapa?", "" + n, tetangga(n, mx + 2), { id: "hitung" + n });
+}
+function soalSamaJumlah(mx) {
+  var n = 1 + acak(mx), e = pilihSatu(BENDA);
+  var pengecoh = [e.repeat(n + 1), e.repeat(n + 2)];
+  if (n > 1) pengecoh.push(e.repeat(n - 1));
+  return soalPG("" + n, "Mana gambar yang jumlahnya sama?", e.repeat(n), pengecoh, { id: "sama" + n });
+}
+function soalUrutan(mx) {
+  var n = 1 + acak(mx - 3);
+  return soalPG(n + " " + (n + 1) + " ❓ " + (n + 3), "Angka apa yang hilang?", "" + (n + 2), tetangga(n + 2, mx),
+    { suara: n + ", " + (n + 1) + ", berapa, " + (n + 3), id: "urut" + n });
+}
+function soalTambah(mx) {
+  var a = 1 + acak(mx - 1), b = 1 + acak(mx - a);
+  return soalPG(a + " + " + b, "Hasilnya berapa?", "" + (a + b), tetangga(a + b, mx + 2),
+    { suara: a + " tambah " + b, id: "tambah" + a + "+" + b });
+}
+function soalKurang(mx) {
+  var a = 2 + acak(mx - 1), b = 1 + acak(a - 1);
+  return soalPG(a + " − " + b, "Hasilnya berapa?", "" + (a - b), tetangga(a - b, mx + 2),
+    { suara: a + " kurang " + b, id: "kurang" + a + "-" + b });
+}
+function soalHurufAbc(mx) {
+  var daftar = "ABCDE".slice(0, mx).split(""), h = pilihSatu(daftar);
+  return soalPG(h, "Ini huruf apa?", h, daftar.concat(["F", "G"]), { id: "abc" + h });
+}
+var HURUF_DEPAN = [["🍌", "P"], ["🐟", "I"], ["🐱", "K"], ["🐘", "G"], ["🍎", "A"]]; // Pisang, Ikan, Kucing, Gajah, Apel
+function soalHurufDepan() {
+  var p = pilihSatu(HURUF_DEPAN);
+  return soalPG(p[0], "Huruf depan namanya apa?", p[1], "ABDEGIKLMNPRST".split(""), { id: "depan" + p[1] });
+}
+var SUKU_KATA = [["BU", "KU"], ["BA", "TU"], ["MA", "TA"], ["KU", "DA"], ["SA", "PI"], ["KA", "MI"]];
+function soalSukuKata() {
+  var p = pilihSatu(SUKU_KATA), w = pilihSatu(SUKU_KATA);
+  return soalPG(p[0] + " + " + p[1], "Dibaca apa?", p[0] + p[1],
+    [p[1] + p[0], p[0] + w[1], w[0] + p[1], w[0] + w[1]],
+    { suara: p[0] + ", " + p[1], id: "suku" + p[0] + p[1] });
+}
+
+/* ----- Mengaji ----- */
+var HIJAIYAH = [["ا", "Alif"], ["ب", "Ba"], ["ت", "Ta"], ["ث", "Tsa"], ["ج", "Jim"], ["ح", "Ha"],
+                ["خ", "Kho"], ["د", "Dal"], ["ذ", "Dzal"], ["ر", "Ra"], ["ز", "Zai"]];
+function soalHijaiyah(dari, sampai) {
+  var s = HIJAIYAH.slice(dari, sampai), p = pilihSatu(s);
+  var lain = s.filter(function(x) { return x !== p; });
+  if (Math.random() < 0.5) {
+    return soalPG(p[0], "Ini huruf apa?", p[1], lain.map(function(x) { return x[1]; }), { id: "hijaiyah" + p[1] });
+  }
+  return soalPG("🔎", "Mana huruf " + p[1] + "?", p[0], lain.map(function(x) { return x[0]; }), { id: "hijaiyah" + p[1] });
+}
+var HURUF_HARAKAT = [["ب", "B"], ["ت", "T"], ["ث", "Ts"], ["ج", "J"], ["د", "D"]];
+var HARAKAT = [["\u064E", "a"], ["\u0650", "i"], ["\u064F", "u"]]; // fathah, kasrah, dhammah
+function soalHarakat() {
+  var h = pilihSatu(HURUF_HARAKAT), v = pilihSatu(HARAKAT);
+  return soalPG(h[0] + v[0], "Dibaca apa?", h[1] + v[1],
+    HARAKAT.filter(function(x) { return x !== v; }).map(function(x) { return h[1] + x[1]; }), { id: "harakat" + h[1] + v[1] });
+}
+
+/* ----- Bahasa Inggris ----- */
+var HEWAN = [["🐱", "Cat"], ["🐶", "Dog"], ["🐟", "Fish"], ["🐥", "Chick"]];
+var HEWAN_2 = [["🐘", "Elephant"], ["🐒", "Monkey"], ["🦁", "Lion"], ["🐰", "Rabbit"]];
+var WARNA = [["🔴", "Red"], ["🔵", "Blue"], ["🟢", "Green"], ["🟡", "Yellow"]];
+var BUAH = [["🍎", "Apple"], ["🍌", "Banana"], ["🍊", "Orange"]];
+var ANGKA_ING = [["One", "1"], ["Two", "2"], ["Three", "3"], ["Four", "4"], ["Five", "5"], ["Six", "6"], ["Seven", "7"], ["Eight", "8"]];
+var SAPAAN = [["Good morning", "Selamat pagi"], ["Good night", "Selamat malam"], ["Thank you", "Terima kasih"], ["Hello", "Halo"]];
+
+// Gambar -> kata Inggris. Kata Inggrisnya ikut diucapkan setelah pertanyaan.
+function soalGambarInggris(daftar, tanya) {
+  var p = pilihSatu(daftar);
+  return soalPG(p[0], tanya, p[1],
+    daftar.filter(function(x) { return x !== p; }).map(function(x) { return x[1]; }),
+    { inggris: p[1].toLowerCase(), id: "ing" + p[1] });
+}
+var TANYA_INGGRIS = "Bahasa Inggrisnya apa?";
+var TANYA_WARNA = "Bahasa Inggris warna ini apa?";
+
+function soalAngkaInggris(dari, sampai) {
+  var s = ANGKA_ING.slice(dari, sampai), p = pilihSatu(s);
+  return soalPG(p[0], "Angka berapa ini?", p[1],
+    s.filter(function(x) { return x !== p; }).map(function(x) { return x[1]; }),
+    { inggris: p[0].toLowerCase(), id: "ing" + p[0] });
+}
+function soalSapaan() {
+  var p = pilihSatu(SAPAAN);
+  return soalPG(p[0], "Artinya apa?", p[1],
+    SAPAAN.filter(function(x) { return x !== p; }).map(function(x) { return x[1]; }),
+    { inggris: p[0].toLowerCase(), id: "ing" + p[0] });
+}
+
+// Daftar pembuat soal per permainan dan per tingkat umur (indeks 0 = umur 3 th ... indeks 3 = umur 6 th).
+var PEMBUAT_SOAL = {
+  cal: [
+    [function() { return soalHitungGambar(3); }, function() { return soalSamaJumlah(3); }],
+    [function() { return soalHitungGambar(6); }, function() { return soalHurufAbc(3); }, function() { return soalUrutan(5); }],
+    [function() { return soalHitungGambar(9); }, soalHurufDepan, function() { return soalTambah(5); }, function() { return soalUrutan(8); }],
+    [function() { return soalTambah(10); }, function() { return soalKurang(10); }, soalSukuKata, function() { return soalUrutan(10); }]
+  ],
+  ngaji: [
+    [function() { return soalHijaiyah(0, 6); }],
+    [function() { return soalHijaiyah(0, 8); }],
+    [function() { return soalHijaiyah(3, 11); }],
+    [soalHarakat, function() { return soalHijaiyah(5, 11); }]
+  ],
+  ing: [
+    [function() { return soalGambarInggris(HEWAN, TANYA_INGGRIS); }, function() { return soalGambarInggris(BUAH, TANYA_INGGRIS); }],
+    [function() { return soalGambarInggris(WARNA, TANYA_WARNA); }, function() { return soalGambarInggris(BUAH, TANYA_INGGRIS); }, function() { return soalGambarInggris(HEWAN, TANYA_INGGRIS); }],
+    [function() { return soalAngkaInggris(0, 5); }, function() { return soalGambarInggris(HEWAN_2, TANYA_INGGRIS); }, function() { return soalGambarInggris(WARNA, TANYA_WARNA); }],
+    [soalSapaan, function() { return soalAngkaInggris(3, 8); }, function() { return soalGambarInggris(HEWAN_2, TANYA_INGGRIS); }]
+  ]
+};
+
+// Topik soal yang sudah keluar pada permainan berjalan: satu topik tidak boleh muncul dua kali.
+var soalSudah = [];
+function buatSoal(kunci, tingkat) {
+  var s, percobaan = 0;
+  do {
+    s = pilihSatu(PEMBUAT_SOAL[kunci][tingkat - 1])();
+  } while (soalSudah.indexOf(s.id) >= 0 && percobaan++ < 80);
+  soalSudah.push(s.id);
+  return s;
+}
+
+
+/* ==========================================================================
+   5. KARAKTER KARTUN (SVG) & DEKORASI PETA
+   ========================================================================== */
+var HEWAN_JALAN = '<span class="an" style="top:5%;--t:15s;--dl:-3s"><i>🐦</i></span><span class="an" style="top:24%;--t:21s"><i>🐰</i></span><span class="an" style="top:42%;--t:27s;--dl:-9s"><i>🐢</i></span><span class="an" style="top:61%;--t:17s;--dl:-4s"><i>🐥</i></span><span class="an" style="top:79%;--t:23s;--dl:-14s"><i>🐿️</i></span><span class="an" style="top:33%;--t:12s;--dl:-2s"><i>🦋</i></span>';
+
+var DEKORASI_PETA = '<g pointer-events="none">' +
+  '<ellipse cx="78" cy="24" rx="14" ry="7" fill="#63d2ff" stroke="#ffffff" stroke-width="1.2"/>' +
+  '<ellipse cx="76" cy="23" rx="6" ry="2.5" fill="#bdf0ff" opacity="0.7"/>' +
+  '<g transform="translate(15, 22)"><circle cx="0" cy="-4" r="7" fill="#4cc38a"/><circle cx="-5" cy="1" r="6" fill="#3bb278"/><circle cx="5" cy="1" r="6" fill="#5cd69b"/><rect x="-2" y="4" width="4" height="6" rx="1" fill="#8d5524"/></g>' +
+  '<g transform="translate(86, 52)"><circle cx="0" cy="-4" r="7" fill="#4cc38a"/><circle cx="-5" cy="1" r="6" fill="#3bb278"/><circle cx="5" cy="1" r="6" fill="#5cd69b"/><rect x="-2" y="4" width="4" height="6" rx="1" fill="#8d5524"/></g>' +
+  '<g transform="translate(14, 72)"><rect x="-2" y="0" width="4" height="5" rx="1" fill="#fff3bf"/><path d="M-7,1 A7,6 0 0,1 7,1 Z" fill="#ff549c"/><circle cx="-3" cy="-2" r="1.2" fill="#fff"/><circle cx="3" cy="-2" r="1.2" fill="#fff"/></g>' +
+  '<g transform="translate(84, 88)"><rect x="-2" y="0" width="4" height="5" rx="1" fill="#fff3bf"/><path d="M-7,1 A7,6 0 0,1 7,1 Z" fill="#ffae42"/><circle cx="-3" cy="-2" r="1.2" fill="#fff"/><circle cx="3" cy="-2" r="1.2" fill="#fff"/></g>' +
+  '</g>';
+
+// Menggambar karakter. jenis: 1 kucing, 2 kelinci, 3 beruang, lainnya ayam. pita: true = pakai pita.
+function buatKarakter(warna, jenis, pita) {
+  var garis = "rgba(0,0,0,.18)", telinga;
+  if (jenis === 2) {
+    telinga = '<ellipse cx="34" cy="22" rx="9" ry="21" fill="' + warna + '" stroke="' + garis + '"/><ellipse cx="66" cy="22" rx="9" ry="21" fill="' + warna + '" stroke="' + garis + '"/><ellipse cx="34" cy="24" rx="4.5" ry="14" fill="#ff9bb8"/><ellipse cx="66" cy="24" rx="4.5" ry="14" fill="#ff9bb8"/>';
+  } else if (jenis === 3) {
+    telinga = '<circle cx="24" cy="30" r="11" fill="' + warna + '" stroke="' + garis + '"/><circle cx="76" cy="30" r="11" fill="' + warna + '" stroke="' + garis + '"/><circle cx="24" cy="30" r="5.5" fill="#ff9bb8"/><circle cx="76" cy="30" r="5.5" fill="#ff9bb8"/>';
+  } else if (jenis === 1) {
+    telinga = '<path d="M20 44L22 12L46 28Z" fill="' + warna + '" stroke="' + garis + '"/><path d="M80 44L78 12L54 28Z" fill="' + warna + '" stroke="' + garis + '"/><path d="M26 34L27 20L38 28ZM74 34L73 20L62 28Z" fill="#ff9bb8"/>';
+  } else {
+    telinga = '<ellipse cx="50" cy="20" rx="5" ry="8" fill="' + warna + '" stroke="' + garis + '"/><ellipse cx="42" cy="22" rx="4" ry="7" fill="' + warna + '" transform="rotate(-25 42 22)"/><ellipse cx="58" cy="22" rx="4" ry="7" fill="' + warna + '" transform="rotate(25 58 22)"/>';
+  }
+  var hidung = jenis === 4
+    ? '<path d="M44 62h12l-6 8z" fill="#ff9f1c"/>'
+    : '<ellipse cx="50" cy="63" rx="3.5" ry="2.6" fill="#ff7fa8"/>';
+  return '<svg class="m" viewBox="0 0 100 114">' + telinga +
+    '<ellipse cx="50" cy="96" rx="24" ry="17" fill="' + warna + '" stroke="' + garis + '"/><ellipse cx="50" cy="98" rx="14" ry="10" fill="#fff" opacity=".6"/>' +
+    '<circle cx="24" cy="92" r="7" fill="' + warna + '" stroke="' + garis + '"/><circle cx="76" cy="92" r="7" fill="' + warna + '" stroke="' + garis + '"/>' +
+    '<ellipse cx="38" cy="110" rx="9" ry="4.5" fill="' + warna + '" stroke="' + garis + '"/><ellipse cx="62" cy="110" rx="9" ry="4.5" fill="' + warna + '" stroke="' + garis + '"/>' +
+    '<circle cx="50" cy="56" r="35" fill="' + warna + '" stroke="' + garis + '"/>' +
+    (pita ? '<path d="M28 30l12 6-12 6zM52 36l12-6v12z" fill="#ff4f9a"/><circle cx="46" cy="36" r="4" fill="#ff4f9a"/>' : "") +
+    '<g class="ey"><ellipse cx="36" cy="54" rx="6.5" ry="8" fill="#2b2540"/><ellipse cx="64" cy="54" rx="6.5" ry="8" fill="#2b2540"/><circle cx="38.5" cy="50" r="2.8" fill="#fff"/><circle cx="66.5" cy="50" r="2.8" fill="#fff"/><circle cx="34" cy="58" r="1.4" fill="#fff"/><circle cx="62" cy="58" r="1.4" fill="#fff"/></g>' +
+    '<circle cx="24" cy="66" r="6" fill="#ff7fa8" opacity=".5"/><circle cx="76" cy="66" r="6" fill="#ff7fa8" opacity=".5"/>' +
+    hidung + '<ellipse class="mo" cx="50" cy="75" rx="5" ry="2" fill="#7a2a45"/></svg>';
+}
+function karakterTeman(kunci, pita) {
+  var t = TEMAN[kunci];
+  return buatKarakter(t.warna, t.jenis, pita);
+}
+
+
+/* ==========================================================================
+   6. SUARA KAK CERIA
+   Urutan pemakaian (semuanya aman jika gagal, game tetap berjalan):
+     a. Rekaman sapaan pembuka (tertanam di file, tetap jalan saat offline)
+     b. Gemini TTS - hanya jika kunci API diisi dan perangkat online
+     c. Suara bawaan browser (Web Speech API)
+     d. Jika semuanya tidak ada: hanya animasi mulut karakter
+   ========================================================================== */
+var suaraId = 0;                    // penanda ucapan terbaru; ucapan lama otomatis dibatalkan
+var cacheTts = {};
+var pemutar = new Audio();
+var rekamanSapaan = null;           // dibuat saat pertama kali dipakai
+var sapaanSedangJalan = false;
+
+function setBicara(nyala) { $("mas").classList.toggle("talk", !!nyala); }
+function ambilKunciApi() { return (GEMINI_API_KEY || bacaLokal(KUNCI_STORAGE)).trim(); }
+function punyaWebSpeech() { return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window; }
+
+// Hanya huruf, angka, dan tanda baca dasar yang dibacakan (emoji dibuang).
+function bersihkanTeks(t) {
+  return (t || "").replace(/[^\p{L}\p{N}\s.,!?+\-]/gu, "").replace(/\s+/g, " ").trim();
+}
+
+function hentikanSuara() {
+  suaraId++;
+  sapaanSedangJalan = false;
+  try { pemutar.pause(); pemutar.currentTime = 0; } catch (e) { /* diabaikan */ }
+  try { if (rekamanSapaan) { rekamanSapaan.pause(); rekamanSapaan.currentTime = 0; } } catch (e) { /* diabaikan */ }
+  try { if (punyaWebSpeech()) window.speechSynthesis.cancel(); } catch (e) { /* diabaikan */ }
+  setBicara(false);
+}
+
+// PCM 16-bit mono dari Gemini diubah menjadi file WAV agar bisa diputar <audio>.
+function pcmKeWavUrl(base64, laju) {
+  var bin = atob(base64), panjang = bin.length;
+  var buf = new ArrayBuffer(44 + panjang), dv = new DataView(buf);
+  function tulis(posisi, teks) { for (var i = 0; i < teks.length; i++) dv.setUint8(posisi + i, teks.charCodeAt(i)); }
+  tulis(0, "RIFF"); dv.setUint32(4, 36 + panjang, true);
+  tulis(8, "WAVE"); tulis(12, "fmt ");
+  dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, laju, true); dv.setUint32(28, laju * 2, true);
+  dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+  tulis(36, "data"); dv.setUint32(40, panjang, true);
+  var keluar = new Uint8Array(buf, 44);
+  for (var i = 0; i < panjang; i++) keluar[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+
+// Mengembalikan Promise<url|null>. Tidak pernah menolak (reject) dan tidak menunggu lama.
+function ambilSuaraGemini(teks, bahasa) {
+  var kunci = ambilKunciApi();
+  if (!kunci || navigator.onLine === false || typeof fetch !== "function") return Promise.resolve(null);
+  var kunciCache = bahasa + ":" + teks;
+  if (cacheTts[kunciCache]) return Promise.resolve(cacheTts[kunciCache]);
+
+  var perintah = bahasa === "en-US"
+    ? "Say this English word clearly with a very cute, sweet, cheerful young girl cartoon mascot voice for little kids: " + teks
+    : "Ucapkan kalimat Bahasa Indonesia berikut dengan suara kakak perempuan muda yang sangat imut, ceria, lembut, antusias, dan menggemaskan seperti pembimbing PAUD/TK kepada anak-anak: " + teks;
+
+  var pengendali = typeof AbortController === "function" ? new AbortController() : null;
+  var batasWaktu = setTimeout(function() { if (pengendali) pengendali.abort(); }, 7000);
+
+  return fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": kunci },
+    signal: pengendali ? pengendali.signal : undefined,
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: perintah }] }],
+      generationConfig: {
+        responseModalities: ["AUDIO"],
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Leda" } } }
+      }
+    })
+  }).then(function(res) {
+    return res.ok ? res.json() : null;
+  }).then(function(data) {
+    var part = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+               data.candidates[0].content.parts && data.candidates[0].content.parts[0];
+    var inline = part && part.inlineData;
+    if (!inline || !inline.data) return null;
+    var cocok = (inline.mimeType || "").match(/rate=(\d+)/);
+    var url = pcmKeWavUrl(inline.data, cocok ? parseInt(cocok[1], 10) : 24000);
+    cacheTts[kunciCache] = url;
+    return url;
+  }).catch(function() {
+    return null;
+  }).then(function(hasil) {
+    clearTimeout(batasWaktu);
+    return hasil;
+  });
+}
+
+// Suara bawaan browser. Selalu memanggil selesai() tepat satu kali, bahkan jika gagal.
+function bacaDenganBrowser(teks, bahasa, id, selesai) {
+  if (!punyaWebSpeech()) {
+    // Tidak ada suara sama sekali: cukup animasi mulut sebentar.
+    setTimeout(selesai, Math.min(2500, 700 + teks.length * 45));
+    return;
+  }
+  var berakhir = false, watchdog = null;
+  function akhir() {
+    if (berakhir) return;
+    berakhir = true;
+    clearTimeout(watchdog);
+    selesai();
+  }
+  try {
+    var u = new SpeechSynthesisUtterance(teks);
+    u.lang = bahasa;
+    u.rate = 0.96;
+    u.pitch = 1.48;
+    var awal = bahasa.slice(0, 2);
+    var suara = window.speechSynthesis.getVoices();
+    var pilihan = suara.filter(function(v) { return v.lang.indexOf(awal) === 0; });
+    var putri = pilihan.filter(function(v) { return /female|perempuan|gadis|siti|damayanti|google/i.test(v.name); });
+    if (putri[0] || pilihan[0]) u.voice = putri[0] || pilihan[0];
+    u.onend = akhir;
+    u.onerror = akhir;
+    // Pengaman: sebagian browser tidak pernah memicu onend.
+    watchdog = setTimeout(akhir, 6000 + teks.length * 90);
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    setTimeout(akhir, 1200);
+  }
+}
+
+// Fungsi utama untuk berbicara.
+//   teks: kalimat | bahasa: "id-ID" / "en-US" | tahan: true = jangan potong suara yang sedang jalan
+//   selesai: dipanggil setelah selesai bicara (tidak dipanggil bila ucapan dibatalkan)
+function ucapkan(teks, bahasa, tahan, selesai) {
+  var bersih = bersihkanTeks(teks), lang = bahasa || "id-ID";
+  if (!bersih) { if (selesai) selesai(); return; }
+  if (!tahan) hentikanSuara();
+  var id = ++suaraId;
+
+  function akhir() {
+    if (id !== suaraId) return;       // sudah dibatalkan ucapan lain
+    setBicara(false);
+    if (selesai) selesai();
+  }
+  function pakaiBrowser() { if (id === suaraId) bacaDenganBrowser(bersih, lang, id, akhir); }
+
+  setBicara(true);
+  ambilSuaraGemini(bersih, lang).then(function(url) {
+    if (id !== suaraId) return;
+    if (!url) { pakaiBrowser(); return; }
+    var sudah = false;
+    pemutar.onended = function() { if (!sudah) { sudah = true; akhir(); } };
+    pemutar.onerror = function() { if (!sudah) { sudah = true; pakaiBrowser(); } };
+    pemutar.src = url;
+    var p = pemutar.play();
+    if (p && p.catch) p.catch(function() { if (!sudah) { sudah = true; pakaiBrowser(); } });
+  });
+}
+
+// Sapaan pembuka memakai rekaman ElevenLabs yang tertanam. Jika gagal -> suara cadangan.
+function putarSapaan() {
+  if (sapaanSedangJalan) return;
+  var sumber = window.ASET && window.ASET.sapaan;
+  function cadangan() {
+    sapaanSedangJalan = false;
+    ucapkan($("bub").textContent, "id-ID");
+  }
+  if (!sumber) { cadangan(); return; }
+
+  hentikanSuara();
+  sapaanSedangJalan = true;
+  try {
+    if (!rekamanSapaan) { rekamanSapaan = new Audio(sumber); rekamanSapaan.preload = "auto"; }
+    rekamanSapaan.currentTime = 0;
+    rekamanSapaan.onended = function() { sapaanSedangJalan = false; setBicara(false); };
+    rekamanSapaan.onerror = cadangan;
+    setBicara(true);
+    var p = rekamanSapaan.play();
+    if (p && p.catch) p.catch(cadangan);
+  } catch (e) {
+    cadangan();
+  }
+}
+
+// Gelembung ucapan Kak Ceria. diam = true -> hanya teks, tanpa suara.
+function bubble(teks, diam) {
+  $("bub").textContent = teks;
+  var m = $("mas");
+  m.classList.remove("wig");
+  void m.offsetWidth;           // memicu ulang animasi goyang
+  m.classList.add("wig");
+  if (!diam) ucapkan(teks, "id-ID");
+}
+
+
+/* ==========================================================================
+   7. STATUS PEMAIN, PETA & MENU UTAMA
+   ========================================================================== */
+var pemain = { nama: "", usia: 0, tingkat: 0 };    // tingkat 1..4 untuk umur 3..6 tahun
+var skorGame = {};                                  // skor tiap game yang sudah selesai
+var benarGame = {};                                 // jumlah benar (khusus kuis)
+var usiaDipilih = 0;                                // pilihan umur di layar pembuka
+var POSISI = [[27, 88], [71, 70], [29, 52], [71, 34], [40, 14]];   // posisi titik di peta (%)
+var IKON_USIA = ["🐣", "🐥", "🐰", "🦁"];
+
+function tampilkanLayar(id) {
+  ["v1", "v2", "v3", "v4", "v5", "v6"].forEach(function(x) { $(x).classList.toggle("hide", x !== id); });
+  window.scrollTo(0, 0);
+}
+
+// Menggambar peta berliku. node: {x, y, t(ikon), s(label), c(kelas), f(aksi klik, opsional)}
+function gambarPeta(el, node, aktif, penanda) {
+  var d = "M" + node[0].x + " " + node[0].y;
+  for (var i = 1; i < node.length; i++) {
+    var a = node[i - 1], b = node[i], m = (a.y + b.y) / 2;
+    d += " C" + a.x + " " + m + " " + b.x + " " + m + " " + b.x + " " + b.y;
+  }
+  var h = '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' + DEKORASI_PETA +
+    '<path d="' + d + '" fill="none" stroke="#d99e52" stroke-width="34" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+    '<path d="' + d + '" fill="none" stroke="#ffe0a3" stroke-width="26" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+    '<path d="' + d + '" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+    '</svg>';
+  node.forEach(function(n, i) {
+    h += '<button type="button" class="nd ' + n.c + '" data-i="' + i + '" style="left:' + n.x + '%;top:' + n.y + '%"' +
+      (n.judul ? ' title="' + n.judul + '" aria-label="' + n.judul + '"' : "") + ">" + n.t + "<small>" + n.s + "</small></button>";
+  });
+  if (penanda) h += '<div class="pm" id="pm" style="left:' + node[aktif].x + "%;top:" + (node[aktif].y - 5) + '%">' + penanda + "</div>";
+  el.innerHTML = h + HEWAN_JALAN;
+  el.querySelectorAll(".nd").forEach(function(btn) {
+    btn.onclick = function() {
+      var aksi = node[btn.dataset.i].f;
+      if (!aksi) return;            // titik progres pada kuis tidak bisa diklik
+      bunyi.klik();
+      aksi();
+    };
+  });
+}
+
+function gambarPilihUmur() {
+  var h = "";
+  [3, 4, 5, 6].forEach(function(a) {
+    h += '<button type="button" data-a="' + a + '" class="' + (a === pemain.usia ? "on" : "") + '">' + IKON_USIA[a - 3] + "<b>" + a + "</b>tahun</button>";
+  });
+  var el = $("ages2");
+  el.innerHTML = h;
+  el.querySelectorAll("button").forEach(function(btn) {
+    btn.onclick = function() {
+      bunyi.klik();
+      pemain.usia = +btn.dataset.a;
+      pemain.tingkat = pemain.usia - 2;
+      skorGame = {};
+      benarGame = {};
+      tampilMenu("Sekarang soal untuk umur " + pemain.usia + " tahun. Pilih pulaunya ya!");
+    };
+  });
+}
+
+function tampilMenu(teks) {
+  bubble(teks);
+  var selesai = 0, aktif = URUTAN_GAME.length;      // aktif = indeks pulau berikutnya yang belum dimainkan
+  gambarPilihUmur();
+
+  var node = URUTAN_GAME.map(function(k, i) {
+    var g = GAME[k], sudah = skorGame[k] !== undefined;
+    if (sudah) selesai++; else if (aktif === URUTAN_GAME.length) aktif = i;
+    return {
+      x: POSISI[i][0], y: POSISI[i][1], t: g.ikon,
+      s: sudah ? "Level " + hitungLevel(skorGame[k], g.maks) : g.nama,
+      c: sudah ? "dn" : "",
+      judul: g.nama + " - " + g.info,
+      f: function() { if (k === "match") mulaiMatch(); else mulaiKuis(k); }
+    };
+  });
+  node.forEach(function(n, i) { if (i === aktif) n.c = "cur"; });
+
+  node.push({
+    x: POSISI[4][0], y: POSISI[4][1], t: "🎁", s: "Hasil",
+    c: selesai ? "cur" : "lock",
+    judul: "Lihat hasil bermain",
+    f: function() { if (selesai) tampilHasil(); else bubble("Main satu permainan dulu ya!"); }
+  });
+
+  gambarPeta($("hm"), node, aktif, karakterTeman("cal", true));
+  tampilkanLayar("v2");
+}
+
+
+/* ==========================================================================
+   8. ALUR KUIS PILIHAN GANDA
+   ========================================================================== */
+var gameAktif = "", noSoal = 0, skorSesi = 0, terkunci = false, soalAktif = null, timerGame = null;
+
+function mulaiKuis(kunci) {
+  gameAktif = kunci; noSoal = 0; skorSesi = 0; terkunci = false; soalSudah = [];
+  $("v3").style.setProperty("--c", GAME[kunci].warna);
+  tampilkanLayar("v3");
+  $("qcard").classList.add("hide");
+  $("smap").classList.remove("hide");
+  $("pb").style.width = "0";
+  tampilPetaKuis(0, 0);
+  bubble("Ayo " + pemain.nama + ", kita belajar " + GAME[kunci].nama + "! Ikuti petanya ya!");
+  clearTimeout(timerGame);
+  timerGame = setTimeout(tampilSoal, 3000);
+}
+
+// Peta progres: titik 1..4 untuk soal, titik terakhir berupa hadiah.
+function tampilPetaKuis(dari, ke) {
+  var node = [];
+  for (var i = 0; i < JUMLAH_SOAL; i++) {
+    node.push({
+      x: POSISI[i][0], y: POSISI[i][1],
+      t: i === JUMLAH_SOAL - 1 ? "🎁" : String(i + 1),
+      s: i === JUMLAH_SOAL - 1 ? String(JUMLAH_SOAL) : "",
+      c: i < ke ? "dn" : i === ke ? "cur" : "lock"
+    });
+  }
+  var t = TEMAN[gameAktif];
+  gambarPeta($("smap"), node, dari, buatKarakter(t.warna, t.jenis));
+  if (dari !== ke) {
+    setTimeout(function() {
+      var p = $("pm");
+      if (p) { p.style.left = POSISI[ke][0] + "%"; p.style.top = (POSISI[ke][1] - 5) + "%"; }
+    }, 100);
+  }
+}
+
+function perbaruiChip() {
+  $("lad").innerHTML = '<span class="on">Soal umur ' + pemain.usia + ' th</span><span class="st">⭐ ' + skorSesi + "</span>";
+}
+
+function tampilSoal() {
+  $("smap").classList.add("hide");
+  $("qcard").classList.remove("hide");
+  var s = soalAktif = buatSoal(gameAktif, pemain.tingkat);
+  terkunci = false;
+  perbaruiChip();
+  $("vis").textContent = s.visual;
+  $("qt").textContent = s.tanya;
+  bubble(GAME[gameAktif].nama + " · soal " + (noSoal + 1) + " dari " + JUMLAH_SOAL, true);
+
+  var kotak = $("opts");
+  kotak.innerHTML = "";
+  kocok(s.opsi.map(function(teks, n) { return { teks: teks, n: n }; })).forEach(function(p) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (/[\u0600-\u06FF]/.test(p.teks) ? " ar" : "");
+    b.textContent = p.teks;
+    b.onclick = function() { jawab(b, p.n === s.benar); };
+    kotak.appendChild(b);
+  });
+  bacaSoal();
+}
+
+// Membacakan soal. Kata Inggris (jika ada) diucapkan setelah pertanyaan selesai.
+function bacaSoal() {
+  var s = soalAktif;
+  if (!s) return;
+  ucapkan((s.suara ? s.suara + ". " : "") + s.tanya, "id-ID", false, function() {
+    if (s.inggris) ucapkan(s.inggris, "en-US", true);
+  });
+}
+
+function jawab(tombol, benar) {
+  if (terkunci) return;
+  terkunci = true;
+  tombol.classList.add(benar ? "ok" : "no");
+  if (benar) {
+    skorSesi++;
+    bunyi.benar();
+    konfeti.letus(38);
+    bubble(["Hebat sekali!", "Pintar!", "Yeay, benar!"][noSoal % 3]);
+  } else {
+    bunyi.salah();
+    bubble("Hampir! Ayo lanjut ya!");
+  }
+
+  clearTimeout(timerGame);
+  timerGame = setTimeout(function() {
+    noSoal++;
+    if (noSoal < JUMLAH_SOAL) {
+      $("qcard").classList.add("hide");
+      $("smap").classList.remove("hide");
+      $("pb").style.width = (noSoal / JUMLAH_SOAL * 100) + "%";
+      tampilPetaKuis(noSoal - 1, noSoal);
+      timerGame = setTimeout(tampilSoal, 1800);
+    } else {
+      skorGame[gameAktif] = skorSesi;
+      benarGame[gameAktif] = skorSesi;
+      tampilTeman(gameAktif);
+    }
+  }, 1400);
+}
+
+
+/* ==========================================================================
+   9. GAME PASANGKAN GAMBAR (DRAG & DROP)
+   Semua ronde berbasis gambar: gambar digeser ke pasangannya.
+   ========================================================================== */
+var PASANGAN = {
+  hewanMakanan: [["🐰", "🥕"], ["🐱", "🐟"], ["🐵", "🍌"], ["🐶", "🦴"], ["🐼", "🎋"]],
+  buahWarna:    [["🍎", "🔴"], ["🍌", "🟡"], ["🥒", "🟢"], ["🐳", "🔵"], ["🍊", "🟠"]],
+  angkaGambar:  [["1", "🎈"], ["2", "🐟🐟"], ["3", "🍎🍎🍎"], ["4", "⭐⭐⭐⭐"], ["5", "🍌🍌🍌🍌🍌"]],
+  hurufDepan:   [["🍌", "P"], ["🐟", "I"], ["🐱", "K"], ["🐘", "G"], ["🍎", "A"]],
+  tempatTinggal:[["🐦", "🌳"], ["🐟", "🌊"], ["🐶", "🏠"], ["🐒", "🌴"]],
+  suaraHewan:   [["🐱", "Meong"], ["🐶", "Guk guk"], ["🐮", "Moooo"], ["🐥", "Cip cip"], ["🐸", "Kwek kwek"]],
+  bendaTubuh:   [["👓", "👀"], ["🎧", "👂"], ["🧤", "✋"], ["👟", "🦶"]],
+  cuaca:        [["🌧️", "☂️"], ["☀️", "🕶️"], ["🌙", "🛏️"]],
+  kendaraan:    [["✈️", "☁️"], ["🚢", "🌊"], ["🚗", "🛣️"], ["🚂", "🛤️"]],
+  bentuk:       [["⭐", "Bintang"], ["❤️", "Hati"], ["🔺", "Segitiga"], ["🟦", "Persegi"], ["🔵", "Lingkaran"]],
+  buahInggris:  [["🍎", "Apple"], ["🍌", "Banana"], ["🍊", "Orange"], ["🍇", "Grapes"]]
+};
+
+// ronde(judul, daftarPasangan, jumlah) -> jumlah pasangan yang dipakai pada ronde itu
+function ronde(judul, pasangan, jumlah) { return { judul: judul, pasangan: pasangan, jumlah: jumlah || pasangan.length }; }
+
+// Ronde per tingkat umur (indeks 0 = umur 3 th ... indeks 3 = umur 6 th).
+var RONDE_MATCH = [
+  [ronde("Pasangkan hewan dengan makanannya", PASANGAN.hewanMakanan, 3),
+   ronde("Pasangkan gambar dengan warnanya", PASANGAN.buahWarna, 3),
+   ronde("Pasangkan hewan dengan tempat tinggalnya", PASANGAN.tempatTinggal, 3),
+   ronde("Pasangkan benda dengan bagian tubuhnya", PASANGAN.bendaTubuh, 3)],
+  [ronde("Pasangkan hewan dengan makanannya", PASANGAN.hewanMakanan, 4),
+   ronde("Pasangkan hewan dengan suaranya", PASANGAN.suaraHewan, 4),
+   ronde("Pasangkan gambar dengan warnanya", PASANGAN.buahWarna, 4),
+   ronde("Pasangkan cuaca dengan bendanya", PASANGAN.cuaca),
+   ronde("Pasangkan angka dengan jumlah gambar", PASANGAN.angkaGambar, 3)],
+  [ronde("Pasangkan angka dengan jumlah gambar", PASANGAN.angkaGambar, 4),
+   ronde("Pasangkan gambar dengan huruf depannya", PASANGAN.hurufDepan, 4),
+   ronde("Pasangkan gambar dengan nama bentuknya", PASANGAN.bentuk, 4),
+   ronde("Pasangkan kendaraan dengan jalannya", PASANGAN.kendaraan),
+   ronde("Pasangkan benda dengan bagian tubuhnya", PASANGAN.bendaTubuh),
+   ronde("Pasangkan hewan dengan suaranya", PASANGAN.suaraHewan, 4)],
+  [ronde("Pasangkan angka dengan jumlah gambar", PASANGAN.angkaGambar),
+   ronde("Pasangkan gambar dengan huruf depannya", PASANGAN.hurufDepan),
+   ronde("Pasangkan gambar dengan nama bentuknya", PASANGAN.bentuk),
+   ronde("Pasangkan gambar dengan bahasa Inggrisnya", PASANGAN.buahInggris),
+   ronde("Pasangkan kendaraan dengan jalannya", PASANGAN.kendaraan),
+   ronde("Pasangkan hewan dengan suaranya", PASANGAN.suaraHewan)]
+];
+
+var rondeMatch = [], noRonde = 0, selesaiRonde = 0, skorMatch = 0, timerMatch = null;
+
+// Teks (2 huruf atau lebih) memakai ukuran huruf lebih kecil daripada emoji.
+function adalahTeks(x) { return /[A-Za-z]{2,}/.test(x); }
+function adalahBanyakEmoji(x) { return Array.from(x).length >= 4 && !adalahTeks(x); }
+
+function mulaiMatch() {
+  rondeMatch = RONDE_MATCH[pemain.tingkat - 1].map(function(r) {
+    return { judul: r.judul, pasangan: kocok(r.pasangan).slice(0, r.jumlah) };
+  });
+  GAME.match.maks = rondeMatch.reduce(function(total, r) { return total + r.pasangan.length; }, 0);
+  noRonde = 0; skorMatch = 0;
+  clearTimeout(timerMatch);
+  $("mm").innerHTML = karakterTeman("match", true);
+  tampilkanLayar("v5");
+  tampilRonde();
+}
+
+function tampilRonde() {
+  var r = rondeMatch[noRonde], zona = "", seret = "";
+  selesaiRonde = 0;
+  $("mpb").style.width = (noRonde / rondeMatch.length * 100) + "%";
+  $("mt").textContent = r.judul;
+  bubble("Geser gambarnya ke pasangannya ya! (" + (noRonde + 1) + "/" + rondeMatch.length + ")", true);
+  ucapkan(r.judul, "id-ID");
+
+  r.pasangan.forEach(function(p, i) {
+    var kelas = "zl" + (adalahTeks(p[1]) ? " txt" : "") + (adalahBanyakEmoji(p[1]) ? " lg" : "");
+    zona += '<div class="zone" data-i="' + i + '"><span class="' + kelas + '">' + p[1] + "</span></div>";
+  });
+  kocok(r.pasangan.map(function(p, i) { return i; })).forEach(function(i) {
+    seret += '<div class="drag' + (adalahTeks(r.pasangan[i][0]) ? " txt" : "") + '" data-i="' + i + '">' + r.pasangan[i][0] + "</div>";
+  });
+  $("zones").innerHTML = zona;
+  $("tray").innerHTML = seret;
+  $("tray").querySelectorAll(".drag").forEach(pasangSeret);
+}
+
+// Membuat satu gambar bisa digeser (mouse, sentuh, atau pena lewat Pointer Events).
+function pasangSeret(el) {
+  el.onpointerdown = function(e) {
+    e.preventDefault();
+    bunyi.klik();
+    var awalX = e.clientX, awalY = e.clientY;
+    el.classList.add("up");
+    el.style.transition = "none";
+
+    function geser(ev) {
+      el.style.transform = "translate(" + (ev.clientX - awalX) + "px," + (ev.clientY - awalY) + "px) scale(1.15)";
+    }
+    function lepas(ev) {
+      document.removeEventListener("pointermove", geser);
+      document.removeEventListener("pointerup", lepas);
+      document.removeEventListener("pointercancel", lepas);
+      el.style.pointerEvents = "none";                       // agar elementFromPoint tidak menangkap gambar itu sendiri
+      var target = document.elementFromPoint(ev.clientX, ev.clientY);
+      el.style.pointerEvents = "";
+      var zona = target && target.closest ? target.closest(".zone") : null;
+      el.classList.remove("up");
+      el.style.transition = "";
+      el.style.transform = "";
+
+      if (zona && !zona.classList.contains("ok") && zona.dataset.i === el.dataset.i) {
+        // Cocok
+        zona.classList.add("ok");
+        zona.appendChild(el);
+        el.onpointerdown = null;
+        el.classList.add("placed");
+        if (!el.dataset.salah) skorMatch++;                  // poin hanya jika tidak pernah salah pada gambar ini
+        bunyi.benar();
+        konfeti.letus(28);
+        bubble(["Hebat! 🎉", "Pintar! ⭐", "Yeay, cocok! 👏"][selesaiRonde % 3]);
+        selesaiRonde++;
+        if (selesaiRonde === rondeMatch[noRonde].pasangan.length) {
+          clearTimeout(timerMatch);
+          timerMatch = setTimeout(function() {
+            noRonde++;
+            if (noRonde < rondeMatch.length) tampilRonde(); else selesaiMatch();
+          }, 1200);
+        }
+      } else if (zona && !zona.classList.contains("ok")) {
+        // Salah zona
+        el.dataset.salah = 1;
+        el.classList.remove("shake");
+        void el.offsetWidth;
+        el.classList.add("shake");
+        bunyi.salah();
+        bubble("Belum cocok, coba lagi ya 💪");
+      }
+    }
+    document.addEventListener("pointermove", geser);
+    document.addEventListener("pointerup", lepas);
+    document.addEventListener("pointercancel", lepas);
+  };
+}
+
+function selesaiMatch() {
+  skorGame.match = skorMatch;
+  tampilTeman("match");
+}
+
+
+/* ==========================================================================
+   10. KARTU TEMAN BARU, REKAP HASIL & WHATSAPP
+   ========================================================================== */
+var temanTerakhir = "";
+
+function tampilTeman(kunci) {
+  temanTerakhir = kunci;
+  var t = TEMAN[kunci], level = hitungLevel(skorGame[kunci], GAME[kunci].maks);
+  $("rwm").innerHTML = karakterTeman(kunci, true);
+  $("rwn").textContent = t.nama;
+  $("rwl").textContent = "Levelmu di " + GAME[kunci].nama + ": " + level + " (" + NAMA_LEVEL[level] + ")";
+  tampilkanLayar("v6");
+  bunyi.menang();
+  konfeti.letus(75);
+  bubble("Hore! Kamu dapat teman baru, namanya " + t.nama + "! Levelmu " + level + ".");
+}
+
+function tampilHasil() {
+  var h = "", teksWa = "";
+  URUTAN_GAME.forEach(function(k) {
+    var skor = skorGame[k];
+    if (skor === undefined) return;
+    var g = GAME[k], level = hitungLevel(skor, g.maks);
+    h += '<div class="res" style="--c:' + g.warna + '"><span class="mini">' + karakterTeman(k, false) + "</span><span>" + g.nama + "</span><em>" + level + "</em></div>";
+    teksWa += g.nama + ": Level " + level + (k === "match"
+      ? " (" + skor + "/" + g.maks + " pasangan benar)"
+      : " (benar " + benarGame[k] + " dari " + JUMLAH_SOAL + " soal)") + "\n";
+  });
+  $("rs").innerHTML = h;
+  $("ket").textContent = "A = " + NAMA_LEVEL.A + ", B = " + NAMA_LEVEL.B + ", C = " + NAMA_LEVEL.C +
+    ". Soal disesuaikan dengan umurmu, dan level ditentukan dari jumlah jawaban benar.";
+  $("wa").href = "https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(
+    "Halo admin, anak saya sudah main game di Bimba Ruang Ceria.\n" +
+    "Nama: " + pemain.nama + "\nUsia: " + pemain.usia + " th\nHasil game:\n" + teksWa + "Mohon info pendaftarannya ya.");
+  bunyi.menang();
+  konfeti.letus(65);
+  bubble("Wah, " + pemain.nama + " hebat! Ini hasil mainmu!");
+  tampilkanLayar("v4");
+}
+
+
+/* ==========================================================================
+   11. INISIALISASI & PENGHUBUNG TOMBOL
+   ========================================================================== */
+function pasangAset() {
+  var aset = window.ASET || {};
+  if (aset.logo) {
+    $("logo").src = aset.logo;
+    $("favicon").href = aset.logo;
+  } else {
+    $("logoKartu").classList.add("hide");     // tanpa logo, kartu logo disembunyikan
+  }
+}
+
+function mulaiPermainan() {
+  bunyi.mulaiMusik();
+  var nama = $("nama").value.trim();
+  if (!nama || !usiaDipilih) {
+    bunyi.salah();
+    bubble(!nama ? "Isi namamu dulu ya!" : "Pilih umurmu dulu ya!");
+    return;
+  }
+  pemain.nama = nama;
+  pemain.usia = usiaDipilih;
+  pemain.tingkat = usiaDipilih - 2;
+  skorGame = {};
+  benarGame = {};
+  bunyi.benar();
+  tampilMenu("Halo " + pemain.nama + "! Aku Kak Ceria. Pilih pulau yang mau kamu mainkan!");
+}
+
+function inisialisasi() {
+  pasangAset();
+  $("mas").innerHTML = karakterTeman("cal", true);
+  if (punyaWebSpeech()) { try { window.speechSynthesis.getVoices(); } catch (e) { /* diabaikan */ } }
+
+  // Layar pembuka: pilih umur
+  $("ages").querySelectorAll("button").forEach(function(btn) {
+    btn.onclick = function() {
+      bunyi.klik();
+      usiaDipilih = +btn.dataset.a;
+      $("ages").querySelectorAll("button").forEach(function(x) { x.classList.toggle("on", x === btn); });
+    };
+  });
+  $("mulai").onclick = mulaiPermainan;
+  $("nama").addEventListener("keydown", function(e) { if (e.key === "Enter") mulaiPermainan(); });
+
+  // Musik & maskot
+  $("bgmBtn").onclick = function(e) { e.stopPropagation(); bunyi.ganti(); };
+  $("mas").onclick = function() {
+    bunyi.mulaiMusik();
+    if (!$("v1").classList.contains("hide")) putarSapaan();     // layar pembuka -> rekaman sapaan
+    else ucapkan($("bub").textContent, "id-ID");
+  };
+
+  $("mas").onkeydown = function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("mas").onclick(); } };
+
+  // Navigasi
+  $("back").onclick = function() { bunyi.klik(); clearTimeout(timerGame); tampilMenu("Mau main yang lain?"); };
+  $("mback").onclick = function() { bunyi.klik(); clearTimeout(timerMatch); tampilMenu("Mau main yang lain?"); };
+  $("rwgo").onclick = function() { bunyi.klik(); tampilMenu("Pilih pulau berikutnya ya!"); };
+  $("kembali").onclick = function() { bunyi.klik(); tampilMenu("Mau main lagi? Yuk!"); };
+  $("sp").onclick = function() { bunyi.klik(); bacaSoal(); };
+
+  // Pengaturan tersembunyi: ketuk judul 5x untuk mengisi kunci Gemini (opsional, untuk guru/admin).
+  var jumlahKetuk = 0, timerKetuk = null;
+  $("brandHeader").onclick = function(e) {
+    if (e.target && e.target.id === "bgmBtn") return;
+    jumlahKetuk++;
+    clearTimeout(timerKetuk);
+    timerKetuk = setTimeout(function() { jumlahKetuk = 0; }, 1500);
+    if (jumlahKetuk >= 5) {
+      jumlahKetuk = 0;
+      var baru = window.prompt("Kunci API Gemini (opsional, kosongkan untuk memakai suara bawaan):", ambilKunciApi());
+      if (baru !== null) {
+        simpanLokal(KUNCI_STORAGE, baru.trim());
+        cacheTts = {};
+        bubble(baru.trim() ? "Kunci suara sudah disimpan! Ayo coba ketuk aku!" : "Siap! Aku pakai suara bawaan perangkat.");
+      }
+    }
+  };
+
+  // Interaksi pertama hanya membuka izin audio & memulai musik. Sapaan suara hanya lewat ketukan maskot.
+  function bukaAudio() {
+    bunyi.mulaiMusik();
+    document.removeEventListener("pointerdown", bukaAudio);
+    document.removeEventListener("keydown", bukaAudio);
+  }
+  document.addEventListener("pointerdown", bukaAudio);
+  document.addEventListener("keydown", bukaAudio);
+
+  bubble("Halo! Aku Kak Ceria dari Bimba Ruang Ceria. Siapa namamu?", true);
+}
+
+window.addEventListener("DOMContentLoaded", inisialisasi);
+</script>
+
+<!-- ASET TERTANAM (logo & rekaman sapaan ElevenLabs). Dipisah agar kode di atas mudah dibaca. -->
+<script>
+window.ASET = {
+  logo: "data:image/jpeg;base64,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
